@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+ * Jetons de la charte Yua (palette `YuaColors` de l'application, maquettes `yua_app_landing_page`) : jaune Soleil, noir pur,
+ * vert réservé au statut « validé », brun bogolan pour les accents culturels. Polices de la charte : MD Nichrome (titres) et
+ * Poppins (texte), chargées par `next/font/local` dans `app/layout.tsx`.
+ */
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-nichrome), var(--font-poppins);
+}
+
+@theme {
+  --color-sun: #ffcc00;
+  --color-sun-ink: #584400;
+  --color-sun-soft: #fff6d1;
+  --color-ink: #000000;
+  --color-canvas: #f8f9fa;
+  --color-card: #ffffff;
+  --color-line: #e0e0e0;
+  --color-text: #191c1d;
+  --color-muted: #636769;
+  --color-verified: #00a884;
+  --color-pending: #ffb800;
+  --color-failed: #ea0038;
+  --color-bogolan: #4a3728;
+  /* Texte fort et bordure active sur fond neutre : noir en clair, blanc cassé en sombre (`ink` reste noir, sur le jaune). */
+  --color-strong: #000000;
+  --color-bogolan-text: #4a3728;
+}
+
+/*
+ * Thème sombre, automatique selon le réglage du système (aucun bouton) : mêmes teintes que `YuaDarkColors` de l'application.
+ * Le jaune Soleil et le texte noir posé dessus (`ink`) ne changent pas ; les bandeaux noirs restent noirs.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-sun-ink: #ffd54f;
+    --color-sun-soft: #4a3d00;
+    --color-canvas: #101214;
+    --color-card: #1e2124;
+    --color-line: #3a3e42;
+    --color-text: #ecedee;
+    --color-muted: #b4b7ba;
+    --color-verified: #2bc9a0;
+    --color-pending: #ffc233;
+    --color-failed: #ff5c7a;
+    --color-strong: #ecedee;
+    --color-bogolan-text: #b8957a;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
+
+/* Motif africain au trait (le même que l'application), en filigrane sur les bandeaux jaunes. */
+.motif {
+  position: relative;
+  isolation: isolate;
+}
+
+.motif::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/brand/motif-afrique.svg");
+  background-size: 374px 666px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* Bouton « pressé » de la charte : bordure basse franche qui s'enfonce d'un pixel au clic. */
+.press {
+  border-bottom: 2px solid #000;
+  transition: transform 80ms ease;
+}
+
+.press:active {
+  transform: translateY(1px);
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Listes et liens des documents légaux. */
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.legal ul > li + li {
+  margin-top: 0.375rem;
+}
+
+.legal a {
+  font-weight: 600;
+  color: var(--color-sun-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
