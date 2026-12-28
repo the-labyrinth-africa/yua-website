@@ -229,7 +229,8 @@ const terms: LegalSection[] = [
     body: (
       <>
         <p>
-          Yua is published and operated by <strong>{site.company.name}</strong>, a business registered in Côte d&apos;Ivoire with the Trade and
+          Yua is published and operated by <strong>{site.company.name}</strong>, a limited liability company
+          (SARL) with a share capital of {site.company.capital.en}, registered in Côte d&apos;Ivoire with the Trade and
           Personal Property Credit Register (RCCM) under number {site.company.rccm}. Yua is a product of {site.publisher}, a brand of{" "}
           {site.company.name} specialising in publishing and building apps and software solutions.
         </p>
@@ -563,7 +564,8 @@ const privacy: LegalSection[] = [
     body: (
       <>
         <p>
-          The controller of your personal data is <strong>{site.company.name}</strong>, a business registered in Côte d&apos;Ivoire with the Trade
+          The controller of your personal data is <strong>{site.company.name}</strong>, a limited liability company
+          (SARL) with a share capital of {site.company.capital.en}, registered in Côte d&apos;Ivoire with the Trade
           and Personal Property Credit Register (RCCM) under number {site.company.rccm}. It decides why and how your data is used, and is
           accountable for protecting it.
         </p>
@@ -750,7 +752,8 @@ const legalNotice: LegalSection[] = [
     body: (
       <>
         <p>
-          The yua-app.io website and the Yua mobile app are published and operated by <strong>{site.company.name}</strong>, a business registered
+          The yua-app.io website and the Yua mobile app are published and operated by <strong>{site.company.name}</strong>, a limited liability company
+          (SARL) with a share capital of {site.company.capital.en}, registered
           in Côte d&apos;Ivoire with the Trade and Personal Property Credit Register (RCCM) under number {site.company.rccm}.
         </p>
         <p>
@@ -1139,7 +1142,7 @@ export const en: Dictionary = {
   },
   legal: {
     tag: "Legal document",
-    updated: "Last updated: December 27, 2026",
+    updated: "Last updated: December 28, 2026",
     toc: "Contents",
   },
   terms: {

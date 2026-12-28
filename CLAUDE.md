@@ -76,8 +76,8 @@ Le site vend l'application : il parle en commercial, pas en documentation. Sloga
   `copyrightYear` du pied de page et `getTutorials`). Lire `node_modules/next/dist/docs/` avant d'écrire du code Next.
 - Dossiers privés `app/_components` (composants) et `app/_lib` (données et calculs) ; composants client seulement pour
   l'interactif (simulateur, recherche de la FAQ, lecteur vidéo).
-- Identité légale (décision du 2026-12-27) : Yua est un produit de « The Labyrinth » (`site.publisher`), marque de l'entreprise
-  WISE INNOVATIONS (`site.company`, avec son numéro RCCM). Les CGU la présentent comme éditeur et exploitant, la politique de
+- Identité légale (décision du 2026-12-28) : Yua est un produit de « The Labyrinth » (`site.publisher`), marque de la société
+  Kwesi SARL, au capital de 1 000 000 F CFA (`site.company`, avec son numéro RCCM). Les CGU la présentent comme éditeur et exploitant, la politique de
   confidentialité comme responsable du traitement ; ne jamais écrire que The Labyrinth est l'entreprise.
 - Coordonnées du support dans `app/_lib/site.ts` ; frais et limites de montant dans `app/_lib/fees.ts`, au calcul du
   serveur (chaque part arrondie au franc supérieur, taux par défaut 1 % + 0,5 %) — à tenir à jour si une règle change.

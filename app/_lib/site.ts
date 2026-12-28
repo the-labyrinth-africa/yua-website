@@ -7,8 +7,13 @@ export const site = {
   url: "https://yua-app.io",
   /** Marque d'édition d'applications sous laquelle Yua est publié. */
   publisher: "The Labyrinth",
-  /** Entreprise propriétaire de la marque : éditeur et exploitant de Yua, responsable du traitement des données (décision du 2026-12-27). */
-  company: { name: "WISE INNOVATIONS", rccm: "CI-ABJ-03-2022-A10-03586" },
+  /** Entreprise propriétaire de la marque : éditeur et exploitant de Yua, responsable du traitement des données (décision du 2026-12-28). */
+  company: {
+    name: "Kwesi SARL",
+    /** Capital social, espaces insécables. */
+    capital: { fr: "1\u00a0000\u00a0000\u00a0F\u00a0CFA", en: "1,000,000\u00a0F\u00a0CFA" },
+    rccm: "CI-GRDBSM-2023-B-10335",
+  },
   supportEmail: "support@yua-app.io",
   supportPhone: "+2250507861339",
   supportPhoneLabel: "+225 05 07 86 13 39",

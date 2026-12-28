@@ -229,7 +229,8 @@ const terms: LegalSection[] = [
     body: (
       <>
         <p>
-          Yua est édité et exploité par <strong>{site.company.name}</strong>, entreprise immatriculée en Côte d&apos;Ivoire au Registre du
+          Yua est édité et exploité par <strong>{site.company.name}</strong>, société à responsabilité limitée au
+          capital de {site.company.capital.fr}, immatriculée en Côte d&apos;Ivoire au Registre du
           commerce et du crédit mobilier (RCCM) sous le numéro {site.company.rccm}. Yua est un produit de {site.publisher}, marque de{" "}
           {site.company.name} spécialisée dans l&apos;édition et la réalisation d&apos;applications et de solutions informatiques.
         </p>
@@ -569,7 +570,8 @@ const privacy: LegalSection[] = [
     body: (
       <>
         <p>
-          Le responsable du traitement de vos données personnelles est <strong>{site.company.name}</strong>, entreprise immatriculée en Côte
+          Le responsable du traitement de vos données personnelles est <strong>{site.company.name}</strong>, société à responsabilité limitée au
+          capital de {site.company.capital.fr}, immatriculée en Côte
           d&apos;Ivoire au Registre du commerce et du crédit mobilier (RCCM) sous le numéro {site.company.rccm}. Elle décide pourquoi et comment
           vos données sont utilisées, et répond de leur protection.
         </p>
@@ -764,8 +766,8 @@ const legalNotice: LegalSection[] = [
     body: (
       <>
         <p>
-          Le site yua-app.io et l&apos;application mobile Yua sont édités et exploités par <strong>{site.company.name}</strong>, entreprise
-          immatriculée en Côte d&apos;Ivoire au Registre du commerce et du crédit mobilier (RCCM) sous le numéro {site.company.rccm}.
+          Le site yua-app.io et l&apos;application mobile Yua sont édités et exploités par <strong>{site.company.name}</strong>, société à responsabilité limitée au
+          capital de {site.company.capital.fr}, immatriculée en Côte d&apos;Ivoire au Registre du commerce et du crédit mobilier (RCCM) sous le numéro {site.company.rccm}.
         </p>
         <p>
           Yua est un produit de {site.publisher}, marque de {site.company.name} spécialisée dans l&apos;édition et la réalisation
@@ -1158,7 +1160,7 @@ export const fr = {
   },
   legal: {
     tag: "Document légal",
-    updated: "Dernière mise à jour : 27 décembre 2026",
+    updated: "Dernière mise à jour : 28 décembre 2026",
     toc: "Sommaire",
   },
   terms: {
