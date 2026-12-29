@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TutorialsPage() {
   const [dict, tutorials] = await Promise.all([getDictionary(), getTutorials()]);
   const t = dict.tutorials;
-  const cardText = { play: t.play, openInYouTube: t.openInYouTube, hl: dict.locale, details: t.details, os: t.os };
+  const cardText = { play: t.play, openInYouTube: t.openInYouTube, hl: dict.locale, details: t.details, close: t.close, replay: t.replay, os: t.os };
   return (
     <>
       <PageHero tag={<Tag icon={PlayCircle}>{t.tag}</Tag>} title={t.title}>

@@ -64,11 +64,12 @@ export default async function HelpPage() {
             <p className="mt-2 max-w-xl text-white/75">{t.supportText}</p>
           </div>
           <div className="flex flex-col gap-3">
+            {/* Vert du thème clair dans les deux thèmes : le `verified` sombre est trop pâle sous un texte blanc. */}
             <a
               href={site.whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-verified px-6 py-3 font-semibold text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00a884] px-6 py-3 font-semibold text-white"
             >
               <MessageCircle aria-hidden size={18} /> {t.whatsapp}
             </a>

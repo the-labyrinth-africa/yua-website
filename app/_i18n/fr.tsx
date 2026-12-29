@@ -1092,6 +1092,8 @@ export const fr = {
     play: "Lire le tutoriel :",
     openInYouTube: "Ouvrir dans YouTube",
     details: "Lire les détails",
+    close: "Fermer",
+    replay: "Revoir la vidéo",
     os: { android: "Android", ios: "iOS" },
   },
   help: {

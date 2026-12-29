@@ -55,7 +55,7 @@ function inline(text: string): ReactNode {
   let start = 0;
   for (let match = bold.exec(text); match; match = bold.exec(text)) {
     if (match.index > start) parts.push(text.slice(start, match.index));
-    parts.push(<strong key={match.index} className="font-semibold text-ink">{match[1]}</strong>);
+    parts.push(<strong key={match.index} className="font-semibold text-strong">{match[1]}</strong>);
     start = match.index + match[0].length;
   }
   if (start < text.length) parts.push(text.slice(start));
@@ -80,7 +80,7 @@ export function TutorialDetails({ text }: { text: string }) {
               <ul key={blockIndex} className="space-y-1 pl-1">
                 {block.items.map((item, itemIndex) => (
                   <li key={itemIndex} className="flex gap-2">
-                    <span aria-hidden={!block.numbered} className="min-w-4 shrink-0 font-semibold text-ink">{item.marker}</span>
+                    <span aria-hidden={!block.numbered} className="min-w-4 shrink-0 font-semibold text-strong">{item.marker}</span>
                     <span>{inline(item.text)}</span>
                   </li>
                 ))}

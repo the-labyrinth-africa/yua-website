@@ -55,6 +55,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Fenêtre ouverte (lecteur des tutoriels) : la page derrière ne défile pas. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-text);

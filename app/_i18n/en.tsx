@@ -1074,6 +1074,8 @@ export const en: Dictionary = {
     play: "Play the tutorial:",
     openInYouTube: "Open in YouTube",
     details: "Read the details",
+    close: "Close",
+    replay: "Watch again",
     os: { android: "Android", ios: "iOS" },
   },
   help: {
