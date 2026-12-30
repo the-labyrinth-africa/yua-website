@@ -4,7 +4,8 @@
  */
 export const site = {
   name: "Yua",
-  url: "https://yua-app.io",
+  /** Adresse officielle, avec `www` : `yua-app.io` y redirige, les adresses canoniques doivent donc la porter. */
+  url: "https://www.yua-app.io",
   /** Marque d'édition d'applications sous laquelle Yua est publié. */
   publisher: "The Labyrinth",
   /** Entreprise propriétaire de la marque : éditeur et exploitant de Yua, responsable du traitement des données (décision du 2026-12-28). */
@@ -18,6 +19,7 @@ export const site = {
   supportPhone: "+2250507861339",
   supportPhoneLabel: "+225 05 07 86 13 39",
   whatsAppUrl: "https://wa.me/2250507861339",
+  appStoreId: "6848147918",
   /** Fiche de l'application iPhone sur l'App Store (identifiant Apple `6848147918`). */
   appStoreUrl: "https://apps.apple.com/app/id6848147918",
   /** Fiche de l'application Android sur Google Play (paquet `africa.thelabyrinth.yua`). */

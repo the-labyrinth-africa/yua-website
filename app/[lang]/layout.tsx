@@ -49,7 +49,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: dict.meta.title, template: dict.meta.template },
     description: dict.meta.description,
     applicationName: "Yua",
-    openGraph: { type: "website", locale: dict.meta.ogLocale, siteName: "Yua", url: `${site.url}/${dict.locale}` },
+    keywords: dict.meta.keywords,
+    // Bannière de l'App Store en haut des pages, dans Safari sur iPhone.
+    itunes: { appId: site.appStoreId },
+    // Code fourni par Google Search Console, pour prouver que le site est à nous ; aucune balise tant qu'il n'est pas défini.
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   };
 }
 

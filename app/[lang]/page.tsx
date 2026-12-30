@@ -17,12 +17,17 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArticleCard } from "../_components/article-card";
 import { DepositSimulator } from "../_components/deposit-simulator";
+import { JsonLd } from "../_components/json-ld";
 import { PhonePreview } from "../_components/phone-preview";
 import { Card, Eyebrow, IconBadge, SectionTitle, StatusBadge, StoreBadges, Tag } from "../_components/ui";
+import { getArticles } from "../_i18n/blog/articles";
 import { localizedHref } from "../_i18n/config";
 import { getDictionary } from "../_i18n/dictionaries";
 import { pageMetadata } from "../_i18n/metadata";
+import { blogSlugs } from "../_lib/blog";
+import { siteGraph } from "../_lib/structured-data";
 
 // Icônes et teintes des cartes, dans l'ordre des textes du dictionnaire.
 const featureIcons = [
@@ -42,12 +47,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const dict = await getDictionary();
+  const [dict, articles] = await Promise.all([getDictionary(), getArticles()]);
   const t = dict.home;
   const href = (path: string) => localizedHref(dict.locale, path);
 
   return (
     <>
+      <JsonLd data={siteGraph(dict)} />
       {/* Accueil */}
       <section className="motif overflow-hidden bg-sun text-ink">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:py-8">
@@ -176,6 +182,22 @@ export default async function Home() {
               </Card>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Blog */}
+      <section className="border-t border-line bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
+          <Eyebrow>{dict.blog.homeEyebrow}</Eyebrow>
+          <SectionTitle className="mt-2">{dict.blog.homeTitle}</SectionTitle>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {blogSlugs.slice(0, 3).map((slug) => (
+              <ArticleCard key={slug} slug={slug} article={articles[slug]} locale={dict.locale} minutes={dict.blog.minutes} heading="h3" />
+            ))}
+          </div>
+          <Link href={href("/blog")} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sun-ink hover:underline">
+            {dict.blog.homeLink} <ArrowRight aria-hidden size={16} />
+          </Link>
         </div>
       </section>
 
