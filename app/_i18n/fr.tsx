@@ -14,6 +14,7 @@ const nav: LinkItem[] = [
   { href: "/#tarifs", label: "Tarifs" },
   { href: "/securite", label: "Confiance" },
   { href: "/tutoriels", label: "Tutoriels" },
+  { href: "/blog", label: "Blog" },
   { href: "/aide", label: "Aide" },
 ];
 
@@ -855,11 +856,14 @@ export const fr = {
   locale: "fr" as Locale,
   numberLocale: "fr-FR",
   meta: {
-    title: "Yua — Clair. Transparent. Fiable.",
+    title: "Yua app : tontine, mutuelle, association — Clair. Transparent. Fiable.",
     template: "%s · Yua",
     description:
-      "Tontines, mutuelles et associations : avec Yua, chaque membre voit l'argent du groupe en direct, comme une conversation. Clair. Transparent. Fiable.",
+      "Yua app, l'application pour gérer tontine, mutuelle et association : chaque membre voit l'argent du groupe en direct. Clair. Transparent. Fiable.",
+    keywords: ["Yua", "Yua app", "application Yua", "application tontine", "tontine en ligne", "gestion de tontine", "mutuelle", "cotisation association", "épargne collective", "Mobile Money", "Côte d'Ivoire"],
+    imageAlt: "L'application Yua sur un téléphone, avec les cotisations d'un groupe",
     ogLocale: "fr_CI",
+    ogAlternateLocale: "en_US",
   },
   skipLink: "Aller au contenu",
   header: {
@@ -895,6 +899,7 @@ export const fr = {
         links: [
           { href: "/aide", label: "Centre d'aide" },
           { href: "/tutoriels", label: "Tutoriels vidéo" },
+          { href: "/blog", label: "Blog" },
           { href: "/a-propos", label: "À propos & contact" },
         ],
       },
@@ -905,8 +910,9 @@ export const fr = {
   status: { success: "Validé", pending: "En cours", failed: "Échec" },
   stores: { appStore: "Télécharger sur", googlePlay: "Disponible sur" },
   download: {
-    metaTitle: "Télécharger Yua",
-    metaDescription: "Télécharger l'application Yua pour Android et iPhone.",
+    metaTitle: "Télécharger Yua app sur Android et iPhone",
+    metaDescription:
+      "Téléchargez gratuitement l'application Yua sur Google Play et l'App Store : gérez votre tontine, votre mutuelle ou votre association depuis votre téléphone.",
     tag: "Yua sur votre téléphone",
     title: "Téléchargez Yua sur votre téléphone",
     intro: "Scannez ce code avec l'appareil photo de votre téléphone, ou choisissez votre boutique.",
@@ -1032,8 +1038,9 @@ export const fr = {
     },
   },
   security: {
-    metaTitle: "Confiance",
-    metaDescription: "Chaque cotisation visible de tous, des retraits sous contrôle, un accès simple et protégé : pourquoi vous pouvez compter sur Yua.",
+    metaTitle: "Confiance : une tontine transparente avec Yua",
+    metaDescription:
+      "Chaque cotisation visible de tous, des retraits sous contrôle, un accès simple et protégé : pourquoi votre tontine ou association peut compter sur Yua app.",
     tag: "Confiance",
     title: "Tout le monde voit. Personne ne doute.",
     intro: "Avec Yua, chaque franc du groupe a un nom, une date et une raison, sous les yeux de tous les membres.",
@@ -1079,9 +1086,9 @@ export const fr = {
     dataCommitments: "Nos engagements sur vos données",
   },
   tutorials: {
-    metaTitle: "Tutoriels vidéo",
+    metaTitle: "Tutoriels vidéo : bien utiliser Yua app",
     metaDescription:
-      "Des vidéos pour bien utiliser Yua et mieux gérer l'épargne de votre groupe : tontines, Mobile Money, trésorerie d'une association.",
+      "Des vidéos courtes pour bien utiliser l'application Yua et mieux gérer l'argent du groupe : tontines, Mobile Money, trésorerie d'une association.",
     tag: "Tutoriels vidéo",
     title: "Apprendre en quelques minutes.",
     intro:
@@ -1096,9 +1103,34 @@ export const fr = {
     replay: "Revoir la vidéo",
     os: { android: "Android", ios: "iOS" },
   },
+  blog: {
+    metaTitle: "Blog Yua : tontine, mutuelle, association et épargne",
+    metaDescription:
+      "Guides et conseils de Yua app pour réussir votre tontine, gérer les cotisations d'une association, créer une mutuelle et épargner à plusieurs.",
+    keywords: ["blog Yua", "Yua app", "guide tontine", "conseils association", "mutuelle d'entraide", "épargne collective", "Mobile Money"],
+    tag: "Le blog de Yua",
+    title: "Blog",
+    heading: "Tontine, association : l'argent du groupe, sans prise de tête.",
+    intro: "Tontine, mutuelle, association, épargne à plusieurs : des guides concrets pour bien démarrer, garder la confiance et avancer ensemble.",
+    home: "Accueil",
+    breadcrumb: "Fil d'Ariane",
+    author: "L'équipe Yua",
+    updated: "mis à jour le",
+    minutes: "min de lecture",
+    takeaways: "L'essentiel",
+    toc: "Dans cet article",
+    faq: "Questions fréquentes",
+    related: "À lire ensuite",
+    ctaTitle: "Passez de la lecture à l'action.",
+    ctaText: "Créez votre tontine, votre mutuelle ou votre association sur Yua app en quelques minutes. C'est gratuit pour commencer.",
+    homeEyebrow: "Le blog",
+    homeTitle: "Bien gérer l'argent à plusieurs.",
+    homeLink: "Voir tous les articles",
+  },
   help: {
-    metaTitle: "Centre d'aide",
-    metaDescription: "Réponses aux questions fréquentes sur Yua : compte, cotisations, retraits, tontines, mutuelles et associations.",
+    metaTitle: "Centre d'aide : tontine, cotisation, retrait",
+    metaDescription:
+      "Réponses aux questions fréquentes sur Yua app : compte, cotisations, retraits, tontines, mutuelles et associations. Une équipe vous répond aussi sur WhatsApp.",
     tag: "Centre d'aide",
     title: "Comment pouvons-nous vous aider ?",
     intro: "Tout ce qu'il faut savoir pour gérer vos tontines, mutuelles et associations avec Yua.",
@@ -1116,8 +1148,9 @@ export const fr = {
     whatsapp: "Écrire sur WhatsApp",
   },
   about: {
-    metaTitle: "À propos & contact",
-    metaDescription: "La mission de Yua : rendre l'argent des tontines, mutuelles et associations visible de tous. Clair. Transparent. Fiable.",
+    metaTitle: "À propos de Yua, l'app des tontines",
+    metaDescription:
+      "La mission de Yua app, conçue en Côte d'Ivoire : rendre l'argent des tontines, mutuelles et associations visible de tous. Clair. Transparent. Fiable.",
     tag: "Notre mission",
     title: "Rendre l'argent du groupe visible de tous.",
     intro: "Yua réunit la rigueur d'un registre et la simplicité d'une messagerie pour les tontines, les mutuelles et les associations.",

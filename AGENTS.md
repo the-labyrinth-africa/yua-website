@@ -33,6 +33,7 @@ FR / EN de l'en-tête ouvre seulement la même page dans l'autre langue. Les adr
 | `/[lang]` | accueil : aperçu du journal façon messagerie, fonctionnalités (`#fonctionnalites`), cas d'usage, étapes, tarifs avec le simulateur de cotisation (`#tarifs`), téléchargement (`#telecharger`) |
 | `/[lang]/securite` | page « Confiance » (« Trust ») : transparence, retraits sous contrôle, accès simple (code PIN, empreinte) |
 | `/[lang]/tutoriels` | tutoriels vidéo YouTube de `US-INFRA-17` : `GET /api/v1/content/tutorials` dans la langue de la page, sans `os` : **toutes** les vidéos, titre suivi de « (Android) » ou « (iOS) » (`displayTitle`), un clic sur la carte ouvre une fenêtre presque plein écran (`<dialog>`) avec la vidéo en grand, la description et les détails (`_components/tutorial-details.tsx` : paragraphes, gras `**…**`, listes « 1. » et « • », mêmes règles que les applications ; décisions du 2026-12-21) (mis en cache une heure par langue, liste vide si le serveur est injoignable), lecteur `youtube-nocookie.com` chargé à l'ouverture de la fenêtre, retiré à la fermeture et juste avant la fin de la vidéo, remplacé par un écran Yua (« Revoir la vidéo », « Fermer ») pour ne pas montrer les suggestions de YouTube (`_components/tutorial-player.tsx`) |
+| `/[lang]/blog`, `/[lang]/blog/<article>` | blog : liste des articles et article (accroche, tags, essentiel, sommaire, FAQ, appel à télécharger, articles liés) ; flux `/[lang]/blog/rss.xml` ; voir « Blog et référencement » |
 | `/[lang]/aide` | centre d'aide : thèmes, FAQ avec recherche sans accents, contacts du support |
 | `/[lang]/a-propos` | mission, valeurs, contact (`#contact`) |
 | `/[lang]/terms`, `/[lang]/privacy` | CGU et politique de confidentialité ; à faire valider par un juriste |
@@ -69,6 +70,16 @@ Le site vend l'application : il parle en commercial, pas en documentation. Sloga
   Échec », comme `values-fr`).
 - Montants : `formatFcfa(montant, dict.numberLocale)` (« 50 000 FCFA » / « 50,000 FCFA ») ; le simulateur accepte aussi
   « 50,000 ».
+
+## Blog et référencement (SEO)
+
+- Un article = une adresse dans `app/_lib/blog.ts` (dates réelles, articles liés), ses textes dans `app/_i18n/blog/fr.ts` **et** `en.ts` (type `ArticleText` : titre, accroche, tags, mots-clés, sections, FAQ, appel à l'action), une illustration sans texte `public/blog/<adresse>.jpg` (1600 × 840). Un oubli de texte casse la compilation. Mêmes règles éditoriales que le reste du site : rien que l'application ne fasse.
+- Un article vise une recherche précise, présente dans `metaTitle`, le titre, l'adresse et un intertitre ; « Yua », « Yua app » et « application Yua » sont cités naturellement, jamais empilés. Pas deux articles sur la même recherche.
+- `metaTitle` : 55 caractères environ ; `description` : 160 au plus. `updated` ne change que si le contenu change vraiment.
+- Toute page passe par `pageMetadata` (adresse canonique, `hreflang`, aperçu de partage) et s'ajoute à `app/sitemap.ts`. `site.url` porte `www`, car `yua-app.io` y redirige.
+- Données structurées dans `app/_lib/structured-data.ts` : seulement ce que la page montre, jamais de note ni d'avis inventé.
+- `proxy.ts` renvoie un vrai 404 pour un article inconnu (la page prérendue répondrait 200). `next/root-params` n'existe pas dans les Route Handlers : `dictionaryOf(lang)` et `articlesOf(lang)`.
+- `GOOGLE_SITE_VERIFICATION` (facultatif) : code de la Search Console, lu à la compilation.
 
 ## Conventions
 

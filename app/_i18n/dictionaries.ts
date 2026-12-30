@@ -17,5 +17,10 @@ export async function getLocale(): Promise<Locale> {
 
 /** Dictionnaire de la langue de la page en cours. */
 export async function getDictionary(): Promise<Dictionary> {
-  return dictionaries[await getLocale()]();
+  return dictionaryOf(await getLocale());
+}
+
+/** Dictionnaire d'une langue donnée, là où `next/root-params` n'est pas disponible (Route Handlers). */
+export function dictionaryOf(locale: Locale): Promise<Dictionary> {
+  return dictionaries[locale]();
 }

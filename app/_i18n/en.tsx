@@ -13,6 +13,7 @@ const nav: LinkItem[] = [
   { href: "/#tarifs", label: "Pricing" },
   { href: "/securite", label: "Trust" },
   { href: "/tutoriels", label: "Tutorials" },
+  { href: "/blog", label: "Blog" },
   { href: "/aide", label: "Help" },
 ];
 
@@ -839,11 +840,14 @@ export const en: Dictionary = {
   locale: "en",
   numberLocale: "en-US",
   meta: {
-    title: "Yua — Clear. Transparent. Reliable.",
+    title: "Yua app: tontine, mutual, association — Clear. Transparent. Reliable.",
     template: "%s · Yua",
     description:
-      "Tontines, mutuals and associations: with Yua, every member sees the group's money live, like a conversation. Clear. Transparent. Reliable.",
+      "Yua app helps you run a tontine, mutual or association: every member sees the group's money live, like a conversation. Clear. Transparent. Reliable.",
+    keywords: ["Yua", "Yua app", "tontine app", "online tontine", "manage a tontine", "mutual aid group", "association contributions", "group savings app", "Mobile Money", "Ivory Coast"],
+    imageAlt: "The Yua app on a phone, showing a group's contributions",
     ogLocale: "en_US",
+    ogAlternateLocale: "fr_CI",
   },
   skipLink: "Skip to content",
   header: {
@@ -879,6 +883,7 @@ export const en: Dictionary = {
         links: [
           { href: "/aide", label: "Help center" },
           { href: "/tutoriels", label: "Video tutorials" },
+          { href: "/blog", label: "Blog" },
           { href: "/a-propos", label: "About & contact" },
         ],
       },
@@ -889,8 +894,9 @@ export const en: Dictionary = {
   status: { success: "Confirmed", pending: "In progress", failed: "Failed" },
   stores: { appStore: "Download on", googlePlay: "Get it on" },
   download: {
-    metaTitle: "Download Yua",
-    metaDescription: "Download the Yua app for Android and iPhone.",
+    metaTitle: "Download Yua app for Android and iPhone",
+    metaDescription:
+      "Download the Yua app for free on Google Play and the App Store, and run your tontine, mutual or association from your phone.",
     tag: "Yua on your phone",
     title: "Download Yua on your phone",
     intro: "Scan this code with your phone camera, or pick your store.",
@@ -1016,8 +1022,9 @@ export const en: Dictionary = {
     },
   },
   security: {
-    metaTitle: "Trust",
-    metaDescription: "Every contribution visible to all, withdrawals under control, simple and protected access: why you can count on Yua.",
+    metaTitle: "Trust: a transparent tontine with Yua",
+    metaDescription:
+      "Every contribution visible to all, withdrawals under control, simple and protected access: why your tontine or association can count on Yua app.",
     tag: "Trust",
     title: "Everyone sees. Nobody doubts.",
     intro: "With Yua, every franc of the group has a name, a date and a reason, in plain sight of all members.",
@@ -1063,8 +1070,9 @@ export const en: Dictionary = {
     dataCommitments: "Our commitments on your data",
   },
   tutorials: {
-    metaTitle: "Video tutorials",
-    metaDescription: "Videos to make the most of Yua and better manage your group's savings: tontines, Mobile Money, an association's treasury.",
+    metaTitle: "Video tutorials: getting the most from Yua app",
+    metaDescription:
+      "Short videos to make the most of the Yua app and manage your group's money better: tontines, Mobile Money, an association's treasury.",
     tag: "Video tutorials",
     title: "Learn in a few minutes.",
     intro: "Videos to get started and better manage your group's money. You also find them in the app, from the “Tutorials” menu.",
@@ -1078,9 +1086,34 @@ export const en: Dictionary = {
     replay: "Watch again",
     os: { android: "Android", ios: "iOS" },
   },
+  blog: {
+    metaTitle: "Yua blog: tontines, mutuals, associations, savings",
+    metaDescription:
+      "Guides and tips from Yua app to run a successful tontine, manage an association's contributions, start a mutual aid group and save together.",
+    keywords: ["Yua blog", "Yua app", "tontine guide", "association tips", "mutual aid group", "group savings", "Mobile Money"],
+    tag: "The Yua blog",
+    title: "Blog",
+    heading: "Tontine, association: the group's money, without the headaches.",
+    intro: "Tontines, mutuals, associations, saving together: practical guides to start well, keep the trust and move forward as a group.",
+    home: "Home",
+    breadcrumb: "Breadcrumb",
+    author: "The Yua team",
+    updated: "updated on",
+    minutes: "min read",
+    takeaways: "Key points",
+    toc: "In this article",
+    faq: "Frequently asked questions",
+    related: "Read next",
+    ctaTitle: "From reading to doing.",
+    ctaText: "Create your tontine, mutual or association on Yua app in a few minutes. It is free to start.",
+    homeEyebrow: "The blog",
+    homeTitle: "Managing money together, the right way.",
+    homeLink: "See all articles",
+  },
   help: {
-    metaTitle: "Help center",
-    metaDescription: "Answers to frequently asked questions about Yua: account, contributions, withdrawals, tontines, mutuals and associations.",
+    metaTitle: "Help center: tontine, contribution, withdrawal",
+    metaDescription:
+      "Answers to common questions about Yua app: account, contributions, withdrawals, tontines, mutuals and associations. Our team also answers on WhatsApp.",
     tag: "Help center",
     title: "How can we help you?",
     intro: "Everything you need to know to manage your tontines, mutuals and associations with Yua.",
@@ -1098,8 +1131,9 @@ export const en: Dictionary = {
     whatsapp: "Write on WhatsApp",
   },
   about: {
-    metaTitle: "About & contact",
-    metaDescription: "Yua's mission: make the money of tontines, mutuals and associations visible to all. Clear. Transparent. Reliable.",
+    metaTitle: "About Yua, the app for tontines",
+    metaDescription:
+      "The mission of Yua app, designed in Côte d'Ivoire: making the money of tontines, mutuals and associations visible to all. Clear. Transparent. Reliable.",
     tag: "Our mission",
     title: "Make the group's money visible to all.",
     intro: "Yua brings together the rigour of a ledger and the simplicity of a messaging app for tontines, mutuals and associations.",

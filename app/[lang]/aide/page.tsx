@@ -1,10 +1,12 @@
 import { ArrowRight, Banknote, CircleQuestionMark, HandCoins, KeyRound, Mail, MessageCircle, Repeat, Rocket, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { FaqBrowser } from "../../_components/faq-browser";
+import { JsonLd } from "../../_components/json-ld";
 import { IconBadge, PageHero, Tag } from "../../_components/ui";
 import { getDictionary } from "../../_i18n/dictionaries";
 import { pageMetadata } from "../../_i18n/metadata";
 import { site } from "../../_lib/site";
+import { faqGraph } from "../../_lib/structured-data";
 
 const categoryIcons = {
   demarrer: Rocket,
@@ -24,6 +26,7 @@ export default async function HelpPage() {
   const { help: t } = await getDictionary();
   return (
     <>
+      <JsonLd data={faqGraph(t.categories.flatMap((category) => category.entries))} />
       <PageHero tag={<Tag icon={CircleQuestionMark}>{t.tag}</Tag>} title={t.title} center>
         {t.intro}
       </PageHero>

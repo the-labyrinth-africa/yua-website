@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { locales, negotiateLocale } from "./app/_i18n/config";
+import { isBlogSlug } from "./app/_lib/blog";
 import { deviceOsOf, shareLinkTarget } from "./app/_lib/deviceOs";
 
 /**
@@ -19,7 +20,12 @@ export function proxy(request: NextRequest) {
     return response;
   }
   const hasPrefix = locales.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
-  if (hasPrefix) return;
+  if (hasPrefix) {
+    // Article inconnu : la page prérendue répondrait 200 avant de le savoir. On sert la page introuvable de la langue, en vrai 404.
+    const article = /^\/(fr|en)\/blog\/([^/]+)\/?$/.exec(pathname);
+    if (article && !isBlogSlug(article[2])) return NextResponse.rewrite(new URL(`/${article[1]}/introuvable`, request.url));
+    return;
+  }
 
   const locale = negotiateLocale(request.headers.get("accept-language"));
   const url = request.nextUrl.clone();
